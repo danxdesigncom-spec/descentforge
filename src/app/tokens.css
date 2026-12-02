@@ -1,0 +1,86 @@
+/* DescentForge — generated from tokens.json. Dark is the default theme; set data-theme="light" on <html> for light. */
+
+:root, [data-theme="dark"] {
+  --brand-charcoal: #1C1A19;
+  --brand-ember: #E8572A;
+  --brand-ash: #EDEAE6;
+  --brand-iron: #5B5652;
+  --surface: #1C1A19;
+  --surface-raised: #262321;
+  --surface-sunken: #141312;
+  --line: #3A3634;
+  --line-strong: #77706B;
+  --ink: #EDEAE6;
+  --ink-muted: #B5AFA9;
+  --ember: #E8572A;
+  --ember-hover: #F26A3A;
+  --on-ember: #1C1A19;
+  --ember-ink: #FF7A4D;
+  --ember-soft: #3A2219;
+  --success: #56C08A;
+  --success-soft: #16301F;
+  --danger: #FFA3A3;
+  --danger-soft: #3D1A1F;
+  --focus: var(--ember);
+  --link: var(--ember-ink);
+  --node: var(--ink);
+  --node-you: var(--ember);
+  --edge: var(--line-strong);
+  --card-surface: var(--surface-raised);
+  --card-deceased: var(--surface-sunken);
+  --status-bloodline: var(--ink);
+  --status-married-in: var(--line-strong);
+  --status-in-law: var(--line-strong);
+  --shadow-raised: 0 1px 0 rgba(255,255,255,0.04) inset, 0 8px 24px rgba(0,0,0,0.35);
+  --shadow-overlay: 0 24px 64px rgba(0,0,0,0.55);
+}
+
+[data-theme="light"] {
+  --surface: #F6F4F1;
+  --surface-raised: #FFFFFF;
+  --surface-sunken: #EDEAE6;
+  --line: #DDD8D2;
+  --line-strong: #8B847E;
+  --ink: #1C1A19;
+  --ink-muted: #5B5652;
+  --ember-ink: #B8401A;
+  --ember-soft: #FCE6DC;
+  --success: #256B47;
+  --success-soft: #E3F2E9;
+  --danger: #A3263D;
+  --danger-soft: #FBE4E8;
+  --shadow-raised: 0 1px 2px rgba(28,26,25,0.06), 0 8px 24px rgba(28,26,25,0.08);
+  --shadow-overlay: 0 24px 64px rgba(28,26,25,0.18);
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-full: 999px;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+.display-xl { font-family: var(--font-display); font-size: 56px; line-height: 60px; font-weight: 600; letter-spacing: -0.03em; }
+.display { font-family: var(--font-display); font-size: 40px; line-height: 44px; font-weight: 600; letter-spacing: -0.025em; }
+.heading-1 { font-family: var(--font-display); font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.02em; }
+.heading-2 { font-family: var(--font-display); font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.015em; }
+.heading-3 { font-family: var(--font-display); font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; }
+.body-lg { font-family: var(--font-sans); font-size: 17px; line-height: 26px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 15px; line-height: 22px; font-weight: 400; }
+.body-sm { font-family: var(--font-sans); font-size: 13px; line-height: 20px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.button { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 600; }
+.data { font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-weight: 400; }
+.data-sm { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; }
