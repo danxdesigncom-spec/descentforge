@@ -84,6 +84,7 @@ export function projectTree({ tree, graph, ownerPersonId, viewer, now = new Date
   return {
     tree: { id: tree.id, slug: tree.slug, name: tree.name, defaultView: tree.defaultView, rootMode: tree.rootMode },
     rootIds,
+    ownerPersonId: ownerPersonId && g.people.has(ownerPersonId) ? ownerPersonId : null,
     people,
     links,
     partnerships,

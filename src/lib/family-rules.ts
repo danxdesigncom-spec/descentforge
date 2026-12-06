@@ -135,9 +135,11 @@ function partnershipOrder(x: Partnership, y: Partnership) {
 
 /**
  * Auto: follow biological fathers up from the Owner's own card to the oldest
- * man in that line. The Root is that man plus the mother of the next person
- * down the line (falling back to his first partner). When the Owner is the top
- * of his own line, he is the Root alone (seed: David alone).
+ * man in that line (through the mother where no father is recorded, so adding
+ * only a mother still grows the tree upward). The Root is that person plus the
+ * other parent of the next person down the line (falling back to their first
+ * partner). When the Owner is the top of his own line, he is the Root alone
+ * (seed: David alone).
  * Manual: root_person_a / root_person_b.
  */
 export function resolveRoot(
@@ -150,23 +152,35 @@ export function resolveRoot(
     if (ids.length) return [...new Set(ids)];
     if (!valid(opts.ownerPersonId)) return [];
   }
-  let cur = opts.ownerPersonId!;
+  return lineTop(graph, opts.ownerPersonId!).ids;
+}
+
+/**
+ * The top of someone's line: follow the biological father up (the mother
+ * when no father is recorded) as far as it goes, or at most `maxSteps`.
+ * Returns that person plus the other parent of the next person down (falling
+ * back to their first partner), and how many steps up it went.
+ */
+export function lineTop(graph: FamilyGraph, id: string, maxSteps: number | null = null): { ids: string[]; steps: number } {
+  const bio = new Set(["biological"]);
+  let cur = id;
   let below: string | null = null;
+  let steps = 0;
   const seen = new Set([cur]);
-  for (;;) {
-    const father = graph.bioFather(cur);
-    if (!father || seen.has(father.id)) break;
-    seen.add(father.id);
+  while (maxSteps == null || steps < maxSteps) {
+    const ps = graph.parents(cur, bio).filter((p) => !seen.has(p));
+    const next = graph.bioFather(cur)?.id ?? ps.find((p) => graph.get(p)?.sex === "female") ?? ps[0];
+    if (!next || seen.has(next)) break;
+    seen.add(next);
     below = cur;
-    cur = father.id;
+    cur = next;
+    steps++;
   }
-  if (!below) return [cur];
-  const mother = graph
-    .parents(below, new Set(["biological"]))
-    .find((p) => p !== cur);
-  if (mother) return [cur, mother];
+  if (!below) return { ids: [cur], steps };
+  const coParent = graph.parents(below, bio).find((p) => p !== cur);
+  if (coParent) return { ids: [cur, coParent], steps };
   const firstPartner = graph.partners(cur, { includeEnded: true })[0];
-  return firstPartner ? [cur, firstPartner] : [cur];
+  return { ids: firstPartner ? [cur, firstPartner] : [cur], steps };
 }
 
 // ---------------------------------------------------------------------------

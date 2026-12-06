@@ -5,7 +5,7 @@ import Link from "next/link";
 import { TransformComponent, TransformWrapper, type ReactZoomPanPinchRef } from "react-zoom-pan-pinch";
 import { Info, LocateFixed, LogOut, Maximize, Minus, Plus, Search, Settings, UserRound } from "lucide-react";
 import { FamilyGraph, STATUS_LABEL, computeStatuses, fold, relationshipLabel } from "@/lib/family-rules";
-import { CARD_H, CARD_W, layoutAncestors, layoutDescendants, type Layout } from "@/lib/layout";
+import { CARD_H, CARD_W, layoutAncestors, layoutDescendants, layoutFamily, type Layout } from "@/lib/layout";
 import type { FamilyStatus, Person, TreeView, ViewName, ViewPerson } from "@/lib/types";
 import { api } from "./api";
 import { Logo } from "./Logo";
@@ -122,9 +122,10 @@ export function TreeApp({ initial, slug }: { initial: TreeView; slug: string }) 
   const layout: Layout | null = useMemo(() => {
     if (tab === "generation") return null;
     if (tab === "ancestors") return ancestorsFocus ? layoutAncestors(graph, ancestorsFocus, depth) : null;
-    const include = tab === "bloodline" ? (id: string) => ["bloodline", "adopted"].includes(statuses.get(id) ?? "") : undefined;
+    if (tab === "family") return layoutFamily(graph, roots, [self, view.ownerPersonId, ...roots], { depth });
+    const include = (id: string) => ["bloodline", "adopted"].includes(statuses.get(id) ?? "");
     return layoutDescendants(graph, roots, { depth, include });
-  }, [tab, graph, roots, depth, statuses, ancestorsFocus]);
+  }, [tab, graph, roots, depth, statuses, ancestorsFocus, self, view.ownerPersonId]);
   const inLayout = useMemo(() => new Set(layout?.boxes.map((b) => b.id) ?? []), [layout]);
 
   // Re-centre when the layout changes shape.
@@ -169,7 +170,7 @@ export function TreeApp({ initial, slug }: { initial: TreeView; slug: string }) 
       if (tab === "generation" || inLayout.has(id)) {
         show();
       } else {
-        // Not in this view (e.g. an in-law in the Family View): use the Generation view, which shows everyone.
+        // Not in this view (e.g. a cousin's in-laws in the Family View): use the Generation view, which shows everyone.
         chooseTab("generation");
         setTimeout(show, 80);
       }

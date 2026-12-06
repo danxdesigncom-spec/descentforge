@@ -91,6 +91,8 @@ export interface ViewPerson {
 export interface TreeView {
   tree: Pick<Tree, "id" | "slug" | "name" | "defaultView" | "rootMode">;
   rootIds: string[];
+  /** The Owner's own card; the Family View centres on them when the viewer hasn't said who they are. */
+  ownerPersonId?: string | null;
   people: ViewPerson[];
   links: ParentLink[];
   partnerships: Partnership[];
